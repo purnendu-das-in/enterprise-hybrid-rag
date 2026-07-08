@@ -1,0 +1,8 @@
+retrieval:
+  bm25_top_k: 30
+  vector_top_k: 30
+  fusion_method: rrf
+  rrf_constant: 60
+  rerank: true
+  query_rewriting: true
+  parent_child_context: true

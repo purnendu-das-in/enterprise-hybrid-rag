@@ -1,0 +1,5 @@
+retrieval:
+  bm25_top_k: 0
+  vector_top_k: 30
+  fusion_method: vector_only
+  rerank: false

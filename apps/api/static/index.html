@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enterprise Hybrid RAG</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark">RAG</span>
+          <div>
+            <h1>Enterprise Hybrid RAG</h1>
+            <p>Acme Financial Services</p>
+          </div>
+        </div>
+        <label>
+          Demo identity
+          <select id="userSelect"></select>
+        </label>
+        <section class="panel">
+          <h2>Security Simulator</h2>
+          <div id="accessList" class="access-list"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <nav class="tabs">
+          <button class="active" data-tab="chat">Chat</button>
+          <button data-tab="retrieval">Retrieval</button>
+          <button data-tab="evaluation">Evaluation</button>
+        </nav>
+
+        <section id="chat" class="tab active">
+          <div id="messages" class="messages"></div>
+          <form id="queryForm" class="composer">
+            <input
+              id="queryInput"
+              value="What is the hotel reimbursement limit for managers in Tier-1 cities?"
+              autocomplete="off"
+            />
+            <button type="submit">Ask</button>
+          </form>
+        </section>
+
+        <section id="retrieval" class="tab">
+          <div class="metric-grid">
+            <div><span>BM25</span><strong id="bm25Count">0</strong></div>
+            <div><span>Vector</span><strong id="vectorCount">0</strong></div>
+            <div><span>Fused</span><strong id="fusedCount">0</strong></div>
+            <div><span>ACL filtered</span><strong id="aclCount">0</strong></div>
+          </div>
+          <pre id="traceOutput" class="trace"></pre>
+        </section>
+
+        <section id="evaluation" class="tab">
+          <button id="runEval">Run Evaluation</button>
+          <pre id="evalOutput" class="trace"></pre>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
